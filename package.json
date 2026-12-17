@@ -1,0 +1,25 @@
+{
+  "name": "fourfall",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Fourfall: an online shed-your-hand card game for family play, with ranked ladders, house rules and four bot levels",
+  "workspaces": [
+    "packages/rules",
+    "packages/server",
+    "packages/launcher-mock",
+    "packages/client"
+  ],
+  "scripts": {
+    "build": "npm run build -w @fourfall/rules && npm run build -w @fourfall/server && npm run build -w @fourfall/launcher-mock && npm run build -w @fourfall/client",
+    "test": "npm test -w @fourfall/rules && npm test -w @fourfall/server",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "dev": "npm run build -w @fourfall/rules && concurrently -n launcher,server,client -c blue,green,magenta \"npm run dev -w @fourfall/launcher-mock\" \"npm run dev -w @fourfall/server\" \"npm run dev -w @fourfall/client\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
